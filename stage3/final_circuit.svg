@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 1140" width="1340" height="1140" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1340" height="1140" fill="#ffffff"/>
+<text x="20" y="26" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Vehicle - complete circuit (Stage 3, v3 draft, 23 Nov 2026)</text>
+<text x="20" y="43" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Power symbols: every stub with the same label (5V, 3V3, GND) is joined to that same rail. Pin numbers are ESP32 GPIO numbers.</text>
+<rect x="20" y="55" width="120" height="70" rx="6" fill="#fdecea" stroke="#d62728" stroke-width="1.5"/>
+<text x="80.0" y="71" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">2 x 18650</text>
+<text x="80.0" y="86" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">7.4 V pack (2S)</text>
+<polyline points="140,75 190,75" fill="none" stroke="#d62728" stroke-width="3" stroke-linejoin="round"/>
+<rect x="190" y="55" width="80" height="40" rx="6" fill="#fdecea" stroke="#d62728" stroke-width="1.5"/>
+<text x="230.0" y="71" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">5 A fuse</text>
+<polyline points="270,75 310,75" fill="none" stroke="#d62728" stroke-width="3" stroke-linejoin="round"/>
+<rect x="310" y="55" width="100" height="40" rx="6" fill="#fdecea" stroke="#d62728" stroke-width="1.5"/>
+<text x="360.0" y="71" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">E-stop (NC)</text>
+<polyline points="410,75 460,75" fill="none" stroke="#d62728" stroke-width="3" stroke-linejoin="round"/>
+<rect x="460" y="50" width="150" height="90" rx="6" fill="#fff3e0" stroke="#f57c00" stroke-width="1.5"/>
+<text x="535.0" y="66" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">LM2596 buck</text>
+<text x="535.0" y="81" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">set to 5.00 V</text>
+<text x="535" y="100" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">IN+ left / OUT+ right</text>
+<text x="535" y="114" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">C1 1000uF across OUT</text>
+<polyline points="140,115 460,115" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="300" y="131" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">battery - straight to buck IN-  (fuse and e-stop only in the + wire)</text>
+<polyline points="610,75 636,75" fill="none" stroke="#f57c00" stroke-width="3" stroke-linejoin="round"/>
+<text x="640" y="79" font-size="11" text-anchor="start" font-weight="bold" fill="#f57c00">5V rail</text>
+<polyline points="610,115 636,115" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="640" y="119" font-size="11" text-anchor="start" font-weight="bold" fill="#222222">GND</text>
+<text x="20" y="150" font-size="11" text-anchor="start" font-weight="normal" fill="#d62728">BATTERY zone (red, 7.4 V): feeds only the fuse, e-stop and buck.</text>
+<text x="20" y="168" font-size="11" text-anchor="start" font-weight="normal" fill="#555">I2C: GPIO18 SDA (green) / GPIO19 SCL (yellow) to PCA9685 and GY-521. HC-SR04 TRIG: Front 21, Left 22, Right 23, Back 25.</text>
+<text x="760" y="60" font-size="12" text-anchor="start" font-weight="bold" fill="#222">Wire colours</text>
+<polyline points="760,76 788,76" fill="none" stroke="#d62728" stroke-width="4" stroke-linejoin="round"/>
+<text x="794" y="80" font-size="11" text-anchor="start" font-weight="normal" fill="#222">7.4 V battery</text>
+<polyline points="760,94 788,94" fill="none" stroke="#f57c00" stroke-width="4" stroke-linejoin="round"/>
+<text x="794" y="98" font-size="11" text-anchor="start" font-weight="normal" fill="#222">5 V rail</text>
+<polyline points="760,112 788,112" fill="none" stroke="#8e24aa" stroke-width="4" stroke-linejoin="round"/>
+<text x="794" y="116" font-size="11" text-anchor="start" font-weight="normal" fill="#222">3.3 V rail</text>
+<polyline points="760,130 788,130" fill="none" stroke="#222222" stroke-width="4" stroke-linejoin="round"/>
+<text x="794" y="134" font-size="11" text-anchor="start" font-weight="normal" fill="#222">GND</text>
+<polyline points="1020,76 1048,76" fill="none" stroke="#2e9e44" stroke-width="4" stroke-linejoin="round"/>
+<text x="1054" y="80" font-size="11" text-anchor="start" font-weight="normal" fill="#222">SDA</text>
+<polyline points="1020,94 1048,94" fill="none" stroke="#e0b000" stroke-width="4" stroke-linejoin="round"/>
+<text x="1054" y="98" font-size="11" text-anchor="start" font-weight="normal" fill="#222">SCL</text>
+<polyline points="1020,112 1048,112" fill="none" stroke="#8a9099" stroke-width="4" stroke-linejoin="round"/>
+<text x="1054" y="116" font-size="11" text-anchor="start" font-weight="normal" fill="#222">TRIG (white wire, drawn grey)</text>
+<polyline points="1020,130 1048,130" fill="none" stroke="#1f77b4" stroke-width="4" stroke-linejoin="round"/>
+<text x="1054" y="134" font-size="11" text-anchor="start" font-weight="normal" fill="#222">ECHO (5 V level)</text>
+<rect x="170" y="210" width="170" height="870" rx="6" fill="#e8f0fe" stroke="#1a56c4" stroke-width="1.5"/>
+<text x="178" y="228" font-size="14" text-anchor="start" font-weight="bold" fill="#222">ESP32 DevKit</text>
+<text x="178" y="242" font-size="11" text-anchor="start" font-weight="normal" fill="#444">38-pin, USB powered</text>
+<text x="178" y="400" font-size="11" text-anchor="start" font-weight="bold" fill="#d62728">VIN / 5V pins:</text>
+<text x="178" y="414" font-size="11" text-anchor="start" font-weight="bold" fill="#d62728">NOT connected</text>
+<rect x="20" y="300" width="110" height="60" rx="6" fill="#eef7ee" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="75.0" y="316" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Laptop</text>
+<text x="75.0" y="331" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">webcam,</text>
+<text x="75.0" y="345" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">YOLO, planner</text>
+<polyline points="130,330 170,330" fill="none" stroke="#555" stroke-width="4" stroke-linejoin="round"/>
+<text x="150" y="322" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">USB</text>
+<polyline points="340,225 366,225" fill="none" stroke="#8e24aa" stroke-width="3" stroke-linejoin="round"/>
+<text x="370" y="229" font-size="11" text-anchor="start" font-weight="bold" fill="#8e24aa">3V3 rail</text>
+<text x="334" y="229" font-size="11" text-anchor="end" font-weight="normal" fill="#222">3V3</text>
+<polyline points="340,345 366,345" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="370" y="349" font-size="11" text-anchor="start" font-weight="bold" fill="#222222">GND</text>
+<text x="334" y="349" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GND</text>
+<text x="334" y="254" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO19 SCL</text>
+<text x="334" y="289" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO18 SDA</text>
+<rect x="580" y="210" width="220" height="170" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.5"/>
+<text x="690.0" y="226" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">PCA9685 (I2C 0x40)</text>
+<text x="690.0" y="241" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">16-ch servo driver; 4 channels used</text>
+<polyline points="340,250 580,250" fill="none" stroke="#e0b000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="340,285 580,285" fill="none" stroke="#2e9e44" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="500,250 500,465" fill="none" stroke="#e0b000" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="500" cy="250" r="4" fill="#e0b000"/>
+<polyline points="500,465 580,465" fill="none" stroke="#e0b000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="470,285 470,490" fill="none" stroke="#2e9e44" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="470" cy="285" r="4" fill="#2e9e44"/>
+<polyline points="470,490 580,490" fill="none" stroke="#2e9e44" stroke-width="3" stroke-linejoin="round"/>
+<text x="588" y="254" font-size="10" text-anchor="start" font-weight="normal" fill="#e0b000">SCL</text>
+<text x="588" y="289" font-size="10" text-anchor="start" font-weight="normal" fill="#2e9e44">SDA</text>
+<text x="690" y="330" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">C2 1000uF across V+ / GND</text>
+<polyline points="620,380 620,396" fill="none" stroke="#8e24aa" stroke-width="3" stroke-linejoin="round"/>
+<text x="620" y="409" font-size="10" text-anchor="middle" font-weight="bold" fill="#8e24aa">3V3 (VCC)</text>
+<polyline points="690,380 690,396" fill="none" stroke="#f57c00" stroke-width="3" stroke-linejoin="round"/>
+<text x="690" y="409" font-size="10" text-anchor="middle" font-weight="bold" fill="#f57c00">5V (V+)</text>
+<polyline points="760,380 760,396" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="760" y="409" font-size="10" text-anchor="middle" font-weight="bold" fill="#222222">GND</text>
+<polyline points="800,250 900,250" fill="none" stroke="#444" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="900" y="236" width="150" height="28" rx="6" fill="#fffbe6" stroke="#999" stroke-width="1.5"/>
+<text x="975" y="254" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">SG90 servo 1 - forward</text>
+<text x="850" y="246" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">ch0</text>
+<polyline points="1050,250 1120,250" fill="none" stroke="#444" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<polyline points="800,285 900,285" fill="none" stroke="#444" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="900" y="271" width="150" height="28" rx="6" fill="#fffbe6" stroke="#999" stroke-width="1.5"/>
+<text x="975" y="289" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">SG90 servo 2 - back</text>
+<text x="850" y="281" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">ch1</text>
+<polyline points="1050,285 1120,285" fill="none" stroke="#444" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<polyline points="800,320 900,320" fill="none" stroke="#444" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="900" y="306" width="150" height="28" rx="6" fill="#fffbe6" stroke="#999" stroke-width="1.5"/>
+<text x="975" y="324" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">SG90 servo 3 - left</text>
+<text x="850" y="316" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">ch2</text>
+<polyline points="1050,320 1120,320" fill="none" stroke="#444" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<polyline points="800,355 900,355" fill="none" stroke="#444" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="900" y="341" width="150" height="28" rx="6" fill="#fffbe6" stroke="#999" stroke-width="1.5"/>
+<text x="975" y="359" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">SG90 servo 4 - right</text>
+<text x="850" y="351" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">ch3</text>
+<polyline points="1050,355 1120,355" fill="none" stroke="#444" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<rect x="1120" y="210" width="190" height="170" rx="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+<text x="1215.0" y="226" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Vehicle remote</text>
+<text x="1215.0" y="241" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">(its own battery)</text>
+<text x="1215" y="290" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">servo horns press the</text>
+<text x="1215" y="304" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">buttons: forward / back /</text>
+<text x="1215" y="318" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">left / right</text>
+<text x="1215" y="340" font-size="11" text-anchor="middle" font-weight="normal" fill="#d62728">P and S never pressed</text>
+<text x="1215" y="395" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">remote --radio--> car</text>
+<text x="1215" y="408" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">(Path A: car untouched)</text>
+<text x="975" y="400" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">servo power comes through the</text>
+<text x="975" y="413" font-size="10" text-anchor="middle" font-weight="normal" fill="#666">PCA9685 channel pins (V+ = 5 V)</text>
+<rect x="580" y="440" width="220" height="70" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.5"/>
+<text x="690.0" y="456" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">GY-521 (MPU-6050, 0x68)</text>
+<text x="690.0" y="471" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">gyro: turn rate -> heading</text>
+<text x="588" y="469" font-size="10" text-anchor="start" font-weight="normal" fill="#e0b000">SCL</text>
+<text x="588" y="494" font-size="10" text-anchor="start" font-weight="normal" fill="#2e9e44">SDA</text>
+<polyline points="800,465 826,465" fill="none" stroke="#8e24aa" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="469" font-size="11" text-anchor="start" font-weight="bold" fill="#8e24aa">3V3</text>
+<polyline points="800,490 826,490" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="494" font-size="11" text-anchor="start" font-weight="bold" fill="#222222">GND</text>
+<rect x="580" y="540" width="220" height="60" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.5"/>
+<text x="690.0" y="556" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Hall sensor module</text>
+<text x="690.0" y="571" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">6 magnets on wheel: pulses</text>
+<text x="334" y="574" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO27</text>
+<polyline points="340,570 580,570" fill="none" stroke="#555" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="588" y="574" font-size="10" text-anchor="start" font-weight="normal" fill="#222">OUT</text>
+<polyline points="800,560 826,560" fill="none" stroke="#8e24aa" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="564" font-size="11" text-anchor="start" font-weight="bold" fill="#8e24aa">3V3</text>
+<polyline points="800,585 826,585" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="589" font-size="11" text-anchor="start" font-weight="bold" fill="#222222">GND</text>
+<rect x="580" y="630" width="220" height="90" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.5"/>
+<text x="690.0" y="646" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">NEO-M8N GPS</text>
+<text x="690.0" y="661" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">position / course (outdoors)</text>
+<text x="334" y="664" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO16 (RX2)</text>
+<text x="334" y="694" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO17 (TX2)</text>
+<polyline points="340,660 580,660" fill="none" stroke="#555" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="340,690 580,690" fill="none" stroke="#555" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="588" y="664" font-size="10" text-anchor="start" font-weight="normal" fill="#222">TX</text>
+<text x="588" y="694" font-size="10" text-anchor="start" font-weight="normal" fill="#222">RX</text>
+<polyline points="800,655 826,655" fill="none" stroke="#8e24aa" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="659" font-size="11" text-anchor="start" font-weight="bold" fill="#8e24aa">3V3</text>
+<polyline points="800,685 826,685" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="689" font-size="11" text-anchor="start" font-weight="bold" fill="#222222">GND</text>
+<rect x="580" y="760" width="220" height="60" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.5"/>
+<text x="690.0" y="776" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">HC-SR04 Front</text>
+<text x="334" y="778" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO21 TRIG</text>
+<text x="334" y="810" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO34 ECHO</text>
+<polyline points="340,774 580,774" fill="none" stroke="#8a9099" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="340,806 390,806" fill="none" stroke="#1f77b4" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<rect x="390" y="792" width="80" height="28" rx="6" fill="#e3f2fd" stroke="#1f77b4" stroke-width="1.5"/>
+<text x="430" y="805" font-size="9" text-anchor="middle" font-weight="normal" fill="#222">1k top</text>
+<text x="430" y="815" font-size="9" text-anchor="middle" font-weight="normal" fill="#222">2k to GND</text>
+<polyline points="470,806 580,806" fill="none" stroke="#1f77b4" stroke-width="3" stroke-linejoin="round"/>
+<text x="588" y="778" font-size="10" text-anchor="start" font-weight="normal" fill="#222">TRIG</text>
+<text x="588" y="810" font-size="10" text-anchor="start" font-weight="normal" fill="#222">ECHO</text>
+<text x="525" y="802" font-size="9" text-anchor="middle" font-weight="normal" fill="#1f77b4">5 V</text>
+<text x="365" y="790" font-size="9" text-anchor="middle" font-weight="normal" fill="#1f77b4">3.3 V</text>
+<polyline points="800,774 826,774" fill="none" stroke="#f57c00" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="778" font-size="11" text-anchor="start" font-weight="bold" fill="#f57c00">5V</text>
+<polyline points="800,806 826,806" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="810" font-size="11" text-anchor="start" font-weight="bold" fill="#222222">GND</text>
+<rect x="580" y="840" width="220" height="60" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.5"/>
+<text x="690.0" y="856" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">HC-SR04 Left</text>
+<text x="334" y="858" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO22 TRIG</text>
+<text x="334" y="890" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO35 ECHO</text>
+<polyline points="340,854 580,854" fill="none" stroke="#8a9099" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="340,886 390,886" fill="none" stroke="#1f77b4" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<rect x="390" y="872" width="80" height="28" rx="6" fill="#e3f2fd" stroke="#1f77b4" stroke-width="1.5"/>
+<text x="430" y="885" font-size="9" text-anchor="middle" font-weight="normal" fill="#222">1k top</text>
+<text x="430" y="895" font-size="9" text-anchor="middle" font-weight="normal" fill="#222">2k to GND</text>
+<polyline points="470,886 580,886" fill="none" stroke="#1f77b4" stroke-width="3" stroke-linejoin="round"/>
+<text x="588" y="858" font-size="10" text-anchor="start" font-weight="normal" fill="#222">TRIG</text>
+<text x="588" y="890" font-size="10" text-anchor="start" font-weight="normal" fill="#222">ECHO</text>
+<text x="525" y="882" font-size="9" text-anchor="middle" font-weight="normal" fill="#1f77b4">5 V</text>
+<text x="365" y="870" font-size="9" text-anchor="middle" font-weight="normal" fill="#1f77b4">3.3 V</text>
+<polyline points="800,854 826,854" fill="none" stroke="#f57c00" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="858" font-size="11" text-anchor="start" font-weight="bold" fill="#f57c00">5V</text>
+<polyline points="800,886 826,886" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="890" font-size="11" text-anchor="start" font-weight="bold" fill="#222222">GND</text>
+<rect x="580" y="920" width="220" height="60" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.5"/>
+<text x="690.0" y="936" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">HC-SR04 Right</text>
+<text x="334" y="938" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO23 TRIG</text>
+<text x="334" y="970" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO32 ECHO</text>
+<polyline points="340,934 580,934" fill="none" stroke="#8a9099" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="340,966 390,966" fill="none" stroke="#1f77b4" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<rect x="390" y="952" width="80" height="28" rx="6" fill="#e3f2fd" stroke="#1f77b4" stroke-width="1.5"/>
+<text x="430" y="965" font-size="9" text-anchor="middle" font-weight="normal" fill="#222">1k top</text>
+<text x="430" y="975" font-size="9" text-anchor="middle" font-weight="normal" fill="#222">2k to GND</text>
+<polyline points="470,966 580,966" fill="none" stroke="#1f77b4" stroke-width="3" stroke-linejoin="round"/>
+<text x="588" y="938" font-size="10" text-anchor="start" font-weight="normal" fill="#222">TRIG</text>
+<text x="588" y="970" font-size="10" text-anchor="start" font-weight="normal" fill="#222">ECHO</text>
+<text x="525" y="962" font-size="9" text-anchor="middle" font-weight="normal" fill="#1f77b4">5 V</text>
+<text x="365" y="950" font-size="9" text-anchor="middle" font-weight="normal" fill="#1f77b4">3.3 V</text>
+<polyline points="800,934 826,934" fill="none" stroke="#f57c00" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="938" font-size="11" text-anchor="start" font-weight="bold" fill="#f57c00">5V</text>
+<polyline points="800,966 826,966" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="970" font-size="11" text-anchor="start" font-weight="bold" fill="#222222">GND</text>
+<rect x="580" y="1000" width="220" height="60" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.5"/>
+<text x="690.0" y="1016" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">HC-SR04 Back</text>
+<text x="334" y="1018" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO25 TRIG</text>
+<text x="334" y="1050" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GPIO33 ECHO</text>
+<polyline points="340,1014 580,1014" fill="none" stroke="#8a9099" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="340,1046 390,1046" fill="none" stroke="#1f77b4" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<rect x="390" y="1032" width="80" height="28" rx="6" fill="#e3f2fd" stroke="#1f77b4" stroke-width="1.5"/>
+<text x="430" y="1045" font-size="9" text-anchor="middle" font-weight="normal" fill="#222">1k top</text>
+<text x="430" y="1055" font-size="9" text-anchor="middle" font-weight="normal" fill="#222">2k to GND</text>
+<polyline points="470,1046 580,1046" fill="none" stroke="#1f77b4" stroke-width="3" stroke-linejoin="round"/>
+<text x="588" y="1018" font-size="10" text-anchor="start" font-weight="normal" fill="#222">TRIG</text>
+<text x="588" y="1050" font-size="10" text-anchor="start" font-weight="normal" fill="#222">ECHO</text>
+<text x="525" y="1042" font-size="9" text-anchor="middle" font-weight="normal" fill="#1f77b4">5 V</text>
+<text x="365" y="1030" font-size="9" text-anchor="middle" font-weight="normal" fill="#1f77b4">3.3 V</text>
+<polyline points="800,1014 826,1014" fill="none" stroke="#f57c00" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="1018" font-size="11" text-anchor="start" font-weight="bold" fill="#f57c00">5V</text>
+<polyline points="800,1046 826,1046" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="830" y="1050" font-size="11" text-anchor="start" font-weight="bold" fill="#222222">GND</text>
+<text x="900" y="790" font-size="11" text-anchor="start" font-weight="normal" fill="#444">The ECHO pin outputs 5 V. Each echo goes through a</text>
+<text x="900" y="806" font-size="11" text-anchor="start" font-weight="normal" fill="#444">1k / 2k divider so the ESP32 pin only sees about 3.3 V.</text>
+<text x="900" y="826" font-size="11" text-anchor="start" font-weight="normal" fill="#444">Echo GPIOs 34, 35, 32, 33 are input-only pins.</text>
+<text x="900" y="850" font-size="11" text-anchor="start" font-weight="normal" fill="#444">Sensor order: Front, Left, Right, Back.</text>
+<rect x="20" y="870" width="120" height="60" rx="6" fill="#fff3e0" stroke="#f57c00" stroke-width="1.5"/>
+<text x="80.0" y="886" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Rail-sense divider</text>
+<text x="80.0" y="901" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">1k + 2k</text>
+<polyline points="80,870 80,856" fill="none" stroke="#f57c00" stroke-width="3" stroke-linejoin="round"/>
+<text x="80" y="850" font-size="11" text-anchor="middle" font-weight="bold" fill="#f57c00">5V</text>
+<polyline points="140,900 170,900" fill="none" stroke="#f57c00" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="176" y="904" font-size="11" text-anchor="start" font-weight="normal" fill="#222">GPIO39 rail sense</text>
+<text x="20" y="945" font-size="10" text-anchor="start" font-weight="normal" fill="#666">sees the 5 V drop when e-stop pressed</text>
+<rect x="20" y="960" width="120" height="50" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.5"/>
+<text x="80.0" y="976" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">LED + 1k</text>
+<text x="80.0" y="991" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">status</text>
+<polyline points="140,985 170,985" fill="none" stroke="#555" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="176" y="989" font-size="11" text-anchor="start" font-weight="normal" fill="#222">GPIO26 status LED</text>
+<text x="20" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#666">reserved (not wired):</text>
+<text x="20" y="1043" font-size="10" text-anchor="start" font-weight="normal" fill="#666">36 battery monitor,</text>
+<text x="20" y="1056" font-size="10" text-anchor="start" font-weight="normal" fill="#666">4 wireless e-stop,</text>
+<text x="20" y="1069" font-size="10" text-anchor="start" font-weight="normal" fill="#666">14 limits, 13 PCA OE</text>
+<text x="20" y="1100" font-size="11" text-anchor="start" font-weight="normal" fill="#d62728">All GND (buck OUT-, ESP32 GND, every module GND) is one common ground. Never connect buck 5 V to ESP32 VIN while on USB. No child in the car, ever.</text>
+<text x="20" y="1116" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Status: Block 1 user-reported done | Block 2 I2C reported on old pins; scan new GPIO18/19 map pending | Block 3 after scan.</text>
+<text x="20" y="1132" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Block 4 reported; Front/Left TRIG remap check pending | Blocks 5-7 user-reported, readings pending | Block 8 after Stage 2 firmware.</text>
+</svg>

@@ -1,0 +1,40 @@
+# --- Secrets: never commit real credentials (Wi-Fi, tokens, passwords)
+.env
+.env.*
+!.env.example
+secrets.h
+!secrets.example.h
+
+# --- Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- YOLO weights: downloaded automatically by ultralytics on first run (and AGPL-licensed)
+*.pt
+*.onnx
+*.pth
+*.engine
+
+# --- Local AI-assistant hand-off notes (contain personal paths) and session files
+NEW_CHAT_PROMPT*.md
+.claude/
+CLAUDE.local.md
+
+# --- Measurement dumps / recordings
+*.mp4
+*.avi
+*.log
+
+# --- Office lock files and editor/OS junk
+~$*
+*.tmp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Arduino build output
+build/

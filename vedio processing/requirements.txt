@@ -1,0 +1,10 @@
+# Versions below are the ones this project was developed and tested with (Windows, Python venv).
+# On a machine without an NVIDIA GPU, install the CPU build of PyTorch first:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+ultralytics==8.4.202      # YOLO11 detector (AGPL-3.0 licence, see README)
+opencv-python==5.0.0.93   # webcam + drawing
+numpy==2.4.6
+pyserial==3.5             # USB link to the ESP32
+
+# Optional, Windows only: spoken announcements (audio/speaker.py). The app runs without it.
+pywin32==312; sys_platform == "win32"

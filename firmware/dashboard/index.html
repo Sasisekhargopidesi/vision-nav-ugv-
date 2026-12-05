@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Dashboard</title>
+<style>
+:root {
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1c2430; --mute:#5b6675; --line:#d9dee5;
+  --ok:#1b7f3b; --ok-bg:#e3f4e8; --act:#8a5a00; --act-bg:#fff1cf; --fail:#b3261e; --fail-bg:#fde7e5;
+  --wait:#1d4f9f; --wait-bg:#e4edfb; --unk:#5b6675; --unk-bg:#eceff3; --accent:#1d4f9f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#12161c; --card:#1b212a; --ink:#e6eaf0; --mute:#9aa6b6; --line:#2d3643;
+    --ok:#6fd48c; --ok-bg:#16301f; --act:#f0c04d; --act-bg:#3a2e0e; --fail:#ff8a80; --fail-bg:#3d1a18;
+    --wait:#8db4f5; --wait-bg:#17294a; --unk:#9aa6b6; --unk-bg:#252d38; --accent:#8db4f5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 "Segoe UI", system-ui, sans-serif; }
+header { padding:14px 16px; background:var(--card); border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+h1 { font-size:18px; margin:0 12px 0 0; }
+h2 { font-size:15px; margin:0 0 10px; }
+main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; padding:16px; max-width:1400px; margin:0 auto; }
+@media (max-width: 900px) { main { grid-template-columns:1fr; } }
+section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+select, input, button { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:6px 10px; }
+button { cursor:pointer; background:var(--accent); color:#fff; border-color:var(--accent); }
+button.sec { background:var(--card); color:var(--ink); border-color:var(--line); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.conn { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.dot { width:10px; height:10px; border-radius:50%; background:var(--unk); display:inline-block; }
+.dot.ok { background:var(--ok); } .dot.fail { background:var(--fail); }
+.chips { display:flex; gap:6px; flex-wrap:wrap; margin-left:auto; }
+.chip { padding:3px 10px; border-radius:999px; font-size:13px; font-weight:600; }
+.s-ok { background:var(--ok-bg); color:var(--ok); } .s-action { background:var(--act-bg); color:var(--act); }
+.s-fail { background:var(--fail-bg); color:var(--fail); } .s-wait { background:var(--wait-bg); color:var(--wait); }
+.s-unknown { background:var(--unk-bg); color:var(--unk); }
+.values { display:grid; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:8px; margin-bottom:12px; }
+.val { background:var(--bg); border-radius:8px; padding:6px 10px; }
+.val b { display:block; font-size:18px; font-variant-numeric:tabular-nums; }
+.val span { font-size:12px; color:var(--mute); }
+.card { border:1px solid var(--line); border-left-width:6px; border-radius:8px; padding:8px 12px; margin-bottom:8px; }
+.card.s-ok { border-left-color:var(--ok); background:transparent; } .card.s-action { border-left-color:var(--act); background:transparent; }
+.card.s-fail { border-left-color:var(--fail); background:transparent; } .card.s-wait { border-left-color:var(--wait); background:transparent; }
+.card.s-unknown { border-left-color:var(--unk); background:transparent; }
+.card .top { display:flex; justify-content:space-between; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.card .name { font-weight:600; } .card .pins { color:var(--mute); font-size:12px; }
+.card .detail { margin-top:2px; } .card .how { margin-top:2px; color:var(--mute); font-size:13px; }
+.pill { padding:1px 9px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.3px; }
+.verdict { border-radius:8px; padding:10px 12px; font-weight:600; margin:10px 0; }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px; }
+.row input[type=text] { flex:1; min-width:200px; }
+.err { color:var(--fail); font-size:13px; min-height:18px; }
+canvas { width:100%; height:340px; border:1px solid var(--line); border-radius:8px; background:var(--bg); display:block; }
+table { border-collapse:collapse; width:100%; font-size:14px; margin-top:10px; }
+td { padding:3px 0; border-bottom:1px solid var(--line); } td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.note { color:var(--mute); font-size:13px; }
+a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Car dashboard</h1>
+  <div class="conn">
+    <span class="dot" id="dot"></span>
+    <label for="port" class="note">Port</label>
+    <select id="port"><option value="auto">Auto-detect ESP32</option></select>
+    <button id="connect" class="sec">Connect</button>
+    <span id="status" class="note"></span>
+  </div>
+  <div class="chips" id="chips" aria-live="polite"></div>
+</header>
+<main>
+  <section aria-labelledby="h-checks">
+    <h2 id="h-checks">1. Are the sensors working?</h2>
+    <div class="values" id="values"></div>
+    <div id="cards"></div>
+    <div class="row">
+      <button id="reset" class="sec">Restart checks</button>
+      <button id="copy" class="sec">Copy report</button>
+      <span id="copied" class="note"></span>
+    </div>
+    <p class="note">A sensor shows OK only after this page has seen it respond with real numbers (a changed distance, a turned yaw, odometer pulses).
+    This page is read-only: it never sends a command to the car.</p>
+  </section>
+
+  <section aria-labelledby="h-nav">
+    <h2 id="h-nav">2. Is the car going to the target?</h2>
+    <div class="row">
+      <input type="text" id="target" placeholder="latitude, longitude  (paste from Google Maps)" aria-label="Target coordinates">
+      <input type="number" id="radius" value="3" min="0.5" step="0.5" style="width:76px" aria-label="Arrival radius in metres" title="Arrival radius (m)">
+      <button id="set">Set target</button>
+      <button id="clear" class="sec">Clear</button>
+    </div>
+    <div class="row"><button id="test30" class="sec">Test: target 30 m north of the car</button><a id="maplink" href="#" target="_blank" rel="noopener" hidden>Open target in Google Maps</a></div>
+    <div class="err" id="terr" role="alert"></div>
+    <div id="verdict" class="verdict s-unknown">Set a target to start tracking.</div>
+    <canvas id="map" aria-label="Map showing the car track and the target"></canvas>
+    <table id="facts"></table>
+    <p class="note">The verdict uses where the car actually went over the last ~12 s of GPS fixes. It needs a fix, outdoors, and movement larger than the GPS noise (about 2-3 m).
+    This tracks the car; it does not drive it.</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const LABEL = {ok:"OK", action:"DO THIS", fail:"FAIL", wait:"WAIT", unknown:"NO DATA"};
+let last = null;
+let targetRestored = false;
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+function render(s) {
+  last = s;
+  const st = s.status || {};
+  $("status").textContent = st.message || "";
+  const linkOk = s.sensors.length && s.sensors[0].status === "ok";
+  $("dot").className = "dot " + (linkOk ? "ok" : "fail");
+
+  const chips = $("chips"); chips.replaceChildren();
+  for (const k of ["ok","action","wait","fail","unknown"]) {
+    if (s.summary[k]) chips.append(el("span", "chip s-" + k, s.summary[k] + " " + LABEL[k]));
+  }
+
+  const v = s.values, vals = $("values"); vals.replaceChildren();
+  const add = (label, value) => { const d = el("div", "val"); d.append(el("b", "", value), el("span", "", label)); vals.append(d); };
+  if (v) {
+    add("state", v.state); add("yaw deg", v.yaw.toFixed(1)); add("rate deg/s", v.rate.toFixed(1));
+    add("odometer mm", v.odo); add("front cm", v.front); add("left cm", v.left); add("right cm", v.right); add("back cm", v.back);
+    add("blocking", v.veto.length ? v.veto.join(", ") : "none"); add("msgs/s", v.hz.toFixed(0));
+  } else { vals.append(el("div", "note", "No live values: no telemetry.")); }
+
+  const cards = $("cards"); cards.replaceChildren();
+  for (const r of s.sensors) {
+    const c = el("div", "card s-" + r.status);
+    const top = el("div", "top");
+    const left = el("div"); left.append(el("span", "name", r.name + "  "), el("span", "pins", r.pins));
+    top.append(left, el("span", "pill s-" + r.status, LABEL[r.status]));
+    c.append(top, el("div", "detail", r.detail));
+    if (r.how && (r.status === "action" || r.status === "fail" || r.status === "wait")) c.append(el("div", "how", "→ " + r.how));
+    cards.append(c);
+  }
+  renderNav(s);
+}
+
+function renderNav(s) {
+  const n = s.nav || {};
+  const cls = {toward:"ok", arrived:"ok", away:"fail", sideways:"action", stationary:"action", collecting:"wait", no_fix:"wait", no_gps:"fail", no_target:"unknown"}[n.state] || "unknown";
+  const vd = $("verdict"); vd.className = "verdict s-" + cls; vd.textContent = n.message || "";
+  const link = $("maplink");
+  if (n.target) { link.hidden = false; link.href = "https://www.google.com/maps?q=" + n.target.lat + "," + n.target.lon; } else link.hidden = true;
+  const f = $("facts"); f.replaceChildren();
+  const row = (a, b) => { const tr = el("tr"); tr.append(el("td", "", a), el("td", "", b)); f.append(tr); };
+  if (n.distance_m !== undefined) {
+    row("Distance to target", n.distance_m.toFixed(1) + " m");
+    row("Bearing to target", n.bearing_deg.toFixed(0) + "°");
+    if (n.track_bearing_deg !== undefined) { row("Travel bearing (last ~12 s)", n.track_bearing_deg.toFixed(0) + "°"); row("Heading error", n.heading_error_deg.toFixed(0) + "°"); row("Closing speed", n.closing_mps.toFixed(2) + " m/s"); }
+    if (n.cog_deg !== null && n.cog_deg !== undefined) row("GPS course over ground", n.cog_deg.toFixed(0) + "°");
+    row("GPS speed", n.speed_mps.toFixed(2) + " m/s");
+    row("GPS HDOP", n.hdop === null ? "unknown" : n.hdop.toFixed(2));
+  }
+  drawMap(s);
+}
+
+// ---- offline map: metres east/north around the target; no internet needed
+function drawMap(s) {
+  const cv = $("map"), dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const css = getComputedStyle(document.body);
+  const ink = css.getPropertyValue("--ink").trim(), mute = css.getPropertyValue("--mute").trim(), line = css.getPropertyValue("--line").trim();
+  const okc = css.getPropertyValue("--ok").trim(), failc = css.getPropertyValue("--fail").trim(), acc = css.getPropertyValue("--accent").trim();
+  const n = s.nav || {};
+  const tg = n.target, track = s.track || [];
+  const car = (n.lat !== undefined) ? [n.lat, n.lon] : (track.length ? track[track.length - 1] : null);
+  if (!tg && !car) { g.fillStyle = mute; g.font = "14px sans-serif"; g.fillText("No position yet.", 14, 24); return; }
+  const ref = tg ? [tg.lat, tg.lon] : car;
+  const kx = 111194.9 * Math.cos(ref[0] * Math.PI / 180), ky = 111194.9;
+  const xy = p => [(p[1] - ref[1]) * kx, (p[0] - ref[0]) * ky];
+  const pts = track.map(xy); if (car) pts.push(xy(car)); if (tg) pts.push([0, 0]);
+  let x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0])), y0 = Math.min(...pts.map(p => p[1])), y1 = Math.max(...pts.map(p => p[1]));
+  const span = Math.max(x1 - x0, y1 - y0, 12) * 1.25, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const sc = Math.min(w, h) / span;
+  const P = p => [w / 2 + (p[0] - cx) * sc, h / 2 - (p[1] - cy) * sc];
+  // grid
+  const steps = [1,2,5,10,20,50,100,200,500,1000]; let step = steps.find(x => x * sc >= 50) || 1000;
+  g.strokeStyle = line; g.lineWidth = 1; g.fillStyle = mute; g.font = "11px sans-serif";
+  for (let gx = Math.ceil((cx - w / 2 / sc) / step) * step; gx < cx + w / 2 / sc; gx += step) { const X = P([gx, 0])[0]; g.beginPath(); g.moveTo(X, 0); g.lineTo(X, h); g.stroke(); }
+  for (let gy = Math.ceil((cy - h / 2 / sc) / step) * step; gy < cy + h / 2 / sc; gy += step) { const Y = P([0, gy])[1]; g.beginPath(); g.moveTo(0, Y); g.lineTo(w, Y); g.stroke(); }
+  g.fillText("grid " + step + " m   N ↑", 8, h - 8);
+  // track
+  if (track.length > 1) { g.strokeStyle = acc; g.lineWidth = 2; g.beginPath(); track.forEach((p, i) => { const q = P(xy(p)); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.stroke(); }
+  // target
+  if (tg) {
+    const T = P([0, 0]); g.strokeStyle = okc; g.lineWidth = 2; g.beginPath(); g.arc(T[0], T[1], Math.max(6, tg.radius * sc), 0, 7); g.stroke();
+    g.beginPath(); g.moveTo(T[0] - 8, T[1]); g.lineTo(T[0] + 8, T[1]); g.moveTo(T[0], T[1] - 8); g.lineTo(T[0], T[1] + 8); g.stroke();
+    g.fillStyle = okc; g.font = "bold 12px sans-serif"; g.fillText("target", T[0] + Math.max(6, tg.radius * sc) + 6, T[1] - 10);
+    if (car) { const C = P(xy(car)); g.setLineDash([5, 5]); g.strokeStyle = mute; g.lineWidth = 1; g.beginPath(); g.moveTo(C[0], C[1]); g.lineTo(T[0], T[1]); g.stroke(); g.setLineDash([]); }
+  }
+  // car
+  if (car) {
+    const C = P(xy(car)); g.fillStyle = (n.state === "away") ? failc : ink; g.beginPath(); g.arc(C[0], C[1], 6, 0, 7); g.fill();
+    const hd = (n.track_bearing_deg !== undefined) ? n.track_bearing_deg : n.cog_deg;
+    if (hd !== null && hd !== undefined) { const a = hd * Math.PI / 180; g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.moveTo(C[0], C[1]); g.lineTo(C[0] + 24 * Math.sin(a), C[1] - 24 * Math.cos(a)); g.stroke(); }
+    g.fillStyle = ink; g.font = "bold 12px sans-serif"; g.fillText("car", C[0] + 10, C[1] + 14);
+  }
+}
+
+// ---- talking to the local server
+async function poll() {
+  try {
+    const r = await fetch("/api/state", {cache: "no-store"}); const s = await r.json();
+    if (!targetRestored) { targetRestored = true; if (!s.nav.target) { try { const t = localStorage.getItem("carTarget"); if (t) { $("target").value = t; await setTarget(true); } } catch (e) {} } else $("target").value = s.nav.target.lat.toFixed(6) + ", " + s.nav.target.lon.toFixed(6); }
+    render(s);
+  } catch (e) {
+    $("status").textContent = "Dashboard server not reachable. Is server.py still running?"; $("dot").className = "dot fail";
+  }
+}
+async function post(path, body) { const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})}); return r.json(); }
+async function setTarget(quiet) {
+  const res = await post("/api/target", {text: $("target").value, radius: parseFloat($("radius").value) || 3});
+  $("terr").textContent = res.error || "";
+  if (!res.error) { try { localStorage.setItem("carTarget", $("target").value); } catch (e) {} }
+  if (!quiet) poll();
+}
+$("set").onclick = () => setTarget(false);
+$("target").addEventListener("keydown", e => { if (e.key === "Enter") setTarget(false); });
+$("clear").onclick = async () => { await post("/api/target/clear"); $("target").value = ""; try { localStorage.removeItem("carTarget"); } catch (e) {} poll(); };
+$("test30").onclick = () => {
+  const n = last && last.nav;
+  if (!n || n.lat === undefined) { $("terr").textContent = "Needs a GPS fix first."; return; }
+  $("target").value = (n.lat + 30 / 111194.9).toFixed(7) + ", " + n.lon.toFixed(7); setTarget(false);
+};
+$("reset").onclick = async () => { await post("/api/reset_checks"); poll(); };
+$("copy").onclick = async () => {
+  const t = await (await fetch("/api/report")).text();
+  try { await navigator.clipboard.writeText(t); $("copied").textContent = "Copied. Paste it into stage3\\measurements.md"; } catch (e) { $("copied").textContent = "Copy blocked by the browser."; }
+  setTimeout(() => $("copied").textContent = "", 6000);
+};
+$("connect").onclick = async () => { await post("/api/connect", {port: $("port").value}); };
+async function loadPorts() {
+  try {
+    const list = await (await fetch("/api/ports")).json(); const sel = $("port"), cur = sel.value; sel.replaceChildren(new Option("Auto-detect ESP32", "auto"));
+    for (const p of list) sel.append(new Option(p.description, p.device)); sel.value = [...sel.options].some(o => o.value === cur) ? cur : "auto";
+  } catch (e) {}
+}
+$("port").addEventListener("focus", loadPorts); loadPorts();
+window.addEventListener("resize", () => last && drawMap(last));
+poll(); setInterval(poll, 500);
+</script>
+</body>
+</html>
